@@ -1,0 +1,39 @@
+{
+  "name": "agentguard",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "agent": "node --env-file=.env.local scripts/agent-x402.mjs",
+    "setup": "node scripts/setup-x402.mjs",
+    "owner": "node --env-file=.env.local scripts/owner.mjs",
+    "setup:legacy": "node scripts/setup.mjs",
+    "agent:legacy": "node --env-file=.env.local scripts/agent.mjs",
+    "test:live-security": "node --env-file=.env.local scripts/security-check.mjs",
+    "test:owner-live": "node --env-file=.env.local scripts/test-owner-api.mjs",
+    "test:owner-browser": "node --env-file=.env.local scripts/test-owner-browser.mjs"
+  },
+  "dependencies": {
+    "@scure/bip39": "^2.0.1",
+    "@stellar/stellar-sdk": "17.5.0",
+    "@stellar/varial-sdk": "^7.0.0",
+    "@x402/core": "^2.35.0",
+    "@x402/fetch": "^2.35.0",
+    "@x402/stellar": "^2.35.0",
+    "next": "16.2.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright": "^1.62.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env*
+!.env.example
+contract/target/
+contract/test_snapshots/
+.stellar/
+*.tsbuildinfo
+
+.owner.local
+
+smart-account/target/
+smart-account/test_snapshots/
