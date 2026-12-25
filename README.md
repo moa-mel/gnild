@@ -1,6 +1,6 @@
-# AgentGuard — Spend-capped AI agent wallets on Stellar
+# Gnild — Spend-capped AI agent wallets on Stellar
 
-AgentGuard lets an owner fund a Soroban smart account and delegate narrowly scoped spending to an autonomous agent. A cryptographic custom account policy enforces spending at the token transfer itself. The latest implementation (Phase 3) includes **native x402 v2 Exact payments** using the official `@x402/stellar` and `@x402/core` libraries, plus wallet-signed owner actions through the Varial browser extension.
+Gnild lets an owner fund a Soroban smart account and delegate narrowly scoped spending to an autonomous agent. A cryptographic custom account policy enforces spending at the token transfer itself. The latest implementation (Phase 3) includes **native x402 v2 Exact payments** using the official `@x402/stellar` and `@x402/core` libraries, plus wallet-signed owner actions through the Varial browser extension.
 
 **Stellar Testnet only. No cron jobs, no queue, no dedicated node or database.**
 
@@ -8,7 +8,7 @@ AgentGuard lets an owner fund a Soroban smart account and delegate narrowly scop
 
 - [Problem statement](#problem-statement)
 - [Who is it for?](#who-is-it-for)
-- [Why AgentGuard?](#why-agentguard)
+- [Why Gnild?](#why-agentguard)
 - [Implementation phases](#implementation-phases)
 - [Architecture and system design](#architecture-and-system-design)
 - [Payment flowchart](#payment-flowchart)
@@ -26,7 +26,7 @@ AgentGuard lets an owner fund a Soroban smart account and delegate narrowly scop
 
 AI agents increasingly need to purchase API access, data and other digital services without waiting for a human to approve every request. Giving an agent an unrestricted wallet key creates a dangerous trade-off: a bug, prompt injection, compromised credential or repeated request could empty that wallet, pay an unintended recipient or exceed the owner's budget. An application-side spending check alone can be bypassed by a caller that uses the underlying signing key directly.
 
-AgentGuard solves this by separating the owner from the agent and placing the payment funds in a Soroban smart account. The owner defines a fixed payment asset, approved recipients, maximum payment amount and daily spending budget. The agent signs scoped payment authorizations, but Stellar enforces the policy when the token transfer is authorized. The agent cannot use this delegation to withdraw the owner's funds or change its own permissions.
+Gnild solves this by separating the owner from the agent and placing the payment funds in a Soroban smart account. The owner defines a fixed payment asset, approved recipients, maximum payment amount and daily spending budget. The agent signs scoped payment authorizations, but Stellar enforces the policy when the token transfer is authorized. The agent cannot use this delegation to withdraw the owner's funds or change its own permissions.
 
 **Example:** a company gives a research agent 12 Testnet USDC, with a 10 USDC daily budget and a 5 USDC per-payment limit. The agent pays 2 USDC for search and 5 USDC for analysis. A subsequent 4 USDC extraction request is rejected because only 3 USDC of its daily allowance remains, even though the account still holds 5 USDC.
 
@@ -42,7 +42,7 @@ AgentGuard solves this by separating the owner from the agent and placing the pa
 
 These are intended use cases, not existing production customers. The current application is a local single-owner Testnet prototype with one configured mock API provider.
 
-## Why AgentGuard?
+## Why Gnild?
 
 - **Autonomy with bounded spending:** the owner approves the policy once; individually permitted payments do not require a new owner signature.
 - **On-chain enforcement:** the Phase 2/3 custom account validates actual token transfer authorizations, not just a dashboard check. An attempt outside the configured policy is rejected.
