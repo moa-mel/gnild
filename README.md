@@ -22,6 +22,8 @@ Gnild lets an owner fund a Soroban smart account and delegate narrowly scoped sp
 - [Testnet evidence](#testnet-evidence)
 - [Limitations](#limitations)
 
+DEMO_ACCESS_TOKEN=94de43c1b34939a73fa8f401a8b3122c20eea9b32da604c3ff64730993497b01
+
 ## Problem statement
 
 AI agents increasingly need to purchase API access, data and other digital services without waiting for a human to approve every request. Giving an agent an unrestricted wallet key creates a dangerous trade-off: a bug, prompt injection, compromised credential or repeated request could empty that wallet, pay an unintended recipient or exceed the owner's budget. An application-side spending check alone can be bypassed by a caller that uses the underlying signing key directly.
